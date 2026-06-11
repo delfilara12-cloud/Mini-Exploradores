@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Exploradores – Fauna de Córdoba</title>
+  <link rel="stylesheet" href="style (1).css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========= NAVBAR ========= -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="paw">🐾</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+    <li><a href="#mapa" class="nav-link">Mapa</a></li>
+    <li><a href="#animales" class="nav-link">Animales</a></li>
+    <li><a href="#juegos" class="nav-link">Juegos</a></li>
+    <li><a href="#curiosidades" class="nav-link">Curiosidades</a></li>
+    <li><a href="#proyecto" class="nav-link">Sobre el Proyecto</a></li>
+  </ul>
+  <div class="nav-icon">  </div>
+</nav>
+
+<!-- ========= SECCIÓN 1: HOME ========= -->
+<section class="home" id="inicio">
+  <!-- Nubes animadas -->
+  <div class="cloud cloud1">☁️</div>
+  <div class="cloud cloud2">☁️</div>
+  <div class="cloud cloud3">⛅</div>
+  <div class="cloud cloud4">☁️</div>
+
+  <!-- Fondo landscape SVG -->
+  <div class="landscape">
+    <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg" class="mountains-svg" preserveAspectRatio="none">
+      <!-- Montañas traseras -->
+      <polygon points="0,320 200,80 400,200 600,60 800,180 1000,50 1200,160 1440,70 1440,320" fill="#b8dca0"/>
+      <!-- Montaña nevada -->
+      <polygon points="550,60 650,160 750,60 820,180 880,60" fill="#d4eab4"/>
+      <polygon points="600,60 650,90 700,60" fill="white" opacity="0.9"/>
+      <!-- Montañas delanteras -->
+      <polygon points="0,320 180,150 360,260 540,120 720,240 900,100 1080,220 1260,130 1440,200 1440,320" fill="#8fc97e"/>
+    </svg>
+    <!-- Río -->
+    <svg viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" class="river-svg" preserveAspectRatio="none">
+      <path d="M0,120 Q200,80 400,130 Q600,180 800,100 Q1000,40 1200,120 Q1350,160 1440,100 L1440,200 L0,200 Z" fill="#7ecef4" opacity="0.7"/>
+      <path d="M0,140 Q200,100 400,150 Q600,200 800,120 Q1000,60 1200,140 Q1350,180 1440,120 L1440,200 L0,200 Z" fill="#5bbde4" opacity="0.5"/>
+    </svg>
+    <!-- Pasto -->
+    <div class="grass"></div>
+  </div>
+
+
+  <!-- Contenido central -->
+  <div class="home-content">
+    <h1 class="home-title">
+      <span class="title-mini">MINI</span>
+      <span class="title-main">EXPLORADORES</span>
+    </h1>
+    <button class="btn-start" onclick="location.href='#mapa'">
+  <span>COMENZAR AVENTURA</span>
+</button>
+  </div>
+
+</section>
+
+<!-- ========= SECCIÓN 2: MAPA ========= -->
+
+
+<div class="mapa-wrapper" id="mapa">
+
+  <div class="mapa-relative-container" id="mapaContenido">
+    <img src="mapa-cordoba.png.png" class="mapa-img" id="mapaImg">
+
+    <!-- Animales sobre el mapa -->
+    <div class="map-animal" style="top:22%;left:52%;" data-animal="puma">
+      <div class="map-animal-icon">🦁</div>
+      <div class="animal-tooltip">
+        <h3>🦁 Puma</h3>
+        <p><strong>Hábitat:</strong> Sierras de Córdoba</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-puma.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <div class="map-animal" style="top:21%;left:33%;" data-animal="condor">
+      <div class="map-animal-icon">🦅</div>
+      <div class="animal-tooltip">
+        <h3>🦅 Cóndor Andino</h3>
+        <p><strong>Hábitat:</strong> Noroeste cordobés</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-condor.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Zorro gris -->
+    <div class="map-animal" style="top:82%;left:52%; position:absolute; z-index:999;" data-animal="zorro">
+      <div class="map-animal-icon">🦊</div>
+      <div class="animal-tooltip">
+        <h3>🦊 Zorro Gris</h3>
+        <p><strong>Hábitat:</strong> Bosques y sierras cordobesas.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-zorro.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Ciervo -->
+    <div class="map-animal" style="top:50%;left:44%;" data-animal="corzuela parda">
+      <div class="map-animal-icon">🦌</div>
+      <div class="animal-tooltip">
+        <h3>🦌 Corzuela parda</h3>
+        <p><strong>Hábitat:</strong> Zonas serranas y boscosas.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-ciervo.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Mulita -->
+    <div class="map-animal" style="top:32%;left:63%;" data-animal="mulita">
+      <div class="map-animal-icon">🦔</div>
+      <div class="animal-tooltip">
+        <h3>🦔 Mulita</h3>
+        <p><strong>Hábitat:</strong> Pastizales y monte.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-mulita.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Vizcacha -->
+    <div class="map-animal" style="top:62%;left:62%;" data-animal="vizcacha">
+      <div class="map-animal-icon">🐹</div>
+      <div class="animal-tooltip">
+        <h3>🐹 Vizcacha</h3>
+        <p><strong>Hábitat:</strong> Llanuras y zonas áridas.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-vizcacha.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Lechuza Vizcachera -->
+    <div class="map-animal" style="top:44%;left:34%;" data-animal="lechuza">
+      <div class="map-animal-icon">🦉</div>
+      <div class="animal-tooltip">
+        <h3>🦉 Lechuza Vizcachera</h3>
+        <p><strong>Hábitat:</strong> Pastizales abiertos.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-lechuza.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <!-- Yarará -->
+    <div class="map-animal" style="top:70%;left:35%;" data-animal="yarara">
+      <div class="map-animal-icon">🐍</div>
+      <div class="animal-tooltip">
+        <h3>🐍 Yarará</h3>
+        <p><strong>Hábitat:</strong> Ambientes serranos y rurales.</p>
+        <p><strong>Curiosidad:</strong> Es una de las serpientes más conocidas de Argentina.</p>
+        <button class="btn-sonido-animal" data-sonido="audio/sonido-yarara.mp3.mp3" title="Escuchar sonido">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="boton boton-plus" onclick="zoomIn()">+</div>
+  <div class="boton boton-minus" onclick="zoomOut()">−</div>
+  <div class="boton boton-full" onclick="fullscreenMapa()">⛶</div>
+
+  <button class="btn-ayuda" onclick="toggleAyuda()">❓</button>
+
+  <div class="popup-ayuda" id="popupAyuda">
+    <h3>📍 ¿Cómo explorar el mapa?</h3>
+    <p>🐾 Buscá los animales escondidos.</p>
+    <p>🦉 Pasá el mouse sobre ellos para conocer sus características.</p>
+    <p>🔍 Usá + y − para hacer zoom.</p>
+    <p>⛶ Activá la pantalla completa para una mejor experiencia.</p>
+    <p>🌟 ¡Descubrí toda la fauna de Córdoba!</p>
+    <button onclick="toggleAyuda()">Cerrar</button>
+  </div>
+
+  <!-- ROSA DE LOS VIENTOS -->
+  <div class="rosa-vientos">
+      <div class="flecha norte"></div>
+      <div class="centro"></div>
+      <span class="letra n">N</span>
+      <span class="letra s">S</span>
+      <span class="letra e">E</span>
+      <span class="letra o">O</span>
+  </div>
+
+</div>
+
+<!-- ========= SECCIÓN 3: ANIMALES ========= -->
+<section class="animales-section" id="animales">
+  <div class="section-header">
+    <h2 class="section-title">🐾 Conocé los Animales</h2>
+    <p class="section-sub">Fauna autóctona de Córdoba, Argentina</p>
+  </div>
+  <div class="animales-grid">
+
+    <div class="animal-card" style="--card-color:#ff9a3c;">
+      <div class="card-emoji">🦁</div>
+      <div class="card-badge">Carnívoro</div>
+      <h3>Puma</h3>
+      <p><em>Puma concolor</em></p>
+      <p>El mayor felino de Argentina, solitario y poderoso. Habita las sierras cordobesas y es un cazador experto.</p>
+      <p class="card-bio">📖 En Córdoba vive en las Sierras Grandes y Sierras Chicas. Es nocturno y territorial, puede recorrer decenas de kilómetros por noche. Excelente trepador y nadador, se alimenta de ciervos, liebres y animales domésticos.</p>
+      <div class="card-info">
+        <span>⚖️ 65–105 kg</span>
+        <span>📏 1,5–2 m</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#6bcb77;">
+      <div class="card-emoji">🦅</div>
+      <div class="card-badge">Ave</div>
+      <h3>Cóndor Andino</h3>
+      <p><em>Vultur gryphus</em></p>
+      <p>El ave voladora más grande del mundo, con alas que alcanzan los 3 metros. Vive en las cumbres más altas.</p>
+      <p class="card-bio">📖 Habita quebradas y cumbres del noroeste cordobés. Se alimenta de carroña y cumple un rol vital como “limpiador” del ecosistema. Especie vulnerable que puede vivir más de 70 años y forma parejas de por vida.</p>
+      <div class="card-info">
+        <span>⚖️ 8–15 kg</span>
+        <span>🕊️ 3 m de envergadura</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#4d96ff;">
+      <div class="card-emoji">🦌</div>
+      <div class="card-badge">En peligro</div>
+      <h3>Venado de las Pampas</h3>
+      <p><em>Ozotoceros bezoarticus</em></p>
+      <p>Especie emblemática en peligro de extinción. Sus cuernos son su símbolo más reconocido.</p>
+      <p class="card-bio">📖 Habitó las grandes llanuras de Córdoba, pero la expansión agrícola redujo drásticamente su población. Hoy quedan núcleos aislados en reservas provinciales. Es herbívoro, muy sensible a la presencia humana.</p>
+      <div class="card-info">
+        <span>⚖️ 25–40 kg</span>
+        <span>📏 0,7–0,9 m altura</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#c77dff;">
+      <div class="card-emoji">🦊</div>
+      <div class="card-badge">Omnívoro</div>
+      <h3>Zorro Gris</h3>
+      <p><em>Lycalopex griseus</em></p>
+      <p>Muy adaptable, vive en zonas áridas y serranas. Juega un rol clave en el equilibrio del ecosistema.</p>
+      <p class="card-bio">📖 Uno de los mamíferos más adaptables de Córdoba. Come frutas, roedores, insectos y carroña. Controla poblaciones de roedores y dispersa semillas. Su pelaje grisáceo le permite camuflarse en el monte y las sierras.</p>
+      <div class="card-info">
+        <span>⚖️ 2–4 kg</span>
+        <span>📏 50–70 cm</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#ff6b6b;">
+      <div class="card-emoji">🦎</div>
+      <div class="card-badge">Reptil</div>
+      <h3>Iguana Colorada</h3>
+      <p><em>Tupinambis rufescens</em></p>
+      <p>Gran lagarto que puede alcanzar el metro de largo. Se la ve asoleándose en zonas rocosas y semiáridas.</p>
+      <p class="card-bio">📖 El lagarto más grande de Argentina. Habita zonas áridas del norte y oeste de Córdoba. Es omnívora: come huevos, insectos, frutas y pequeños vertebrados. Puede correr brevemente erguida sobre sus patas traseras.</p>
+      <div class="card-info">
+        <span>⚖️ 2–5 kg</span>
+        <span>📏 hasta 1,2 m</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#f9c74f;">
+      <div class="card-emoji">🦔</div>
+      <div class="card-badge">Mamífero</div>
+      <h3>Tatú Carreta</h3>
+      <p><em>Priodontes maximus</em></p>
+      <p>El armadillo más grande del planeta. Usa sus enormes garras para excavar madrigueras profundas.</p>
+      <p class="card-bio">📖 En peligro de extinción por caza furtiva y pérdida de hábitat. Habita zonas de suelos blandos donde excava profundas madrigueras. Sus garras delanteras son extraordinariamente poderosas. Es nocturno y solitario.</p>
+      <div class="card-info">
+        <span>⚖️ hasta 30 kg</span>
+        <span>📏 hasta 1 m</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#a0522d;">
+      <div class="card-emoji">🦌</div>
+      <div class="card-badge">Herbívoro</div>
+      <h3>Corzuela Parda</h3>
+      <p><em>Mazama gouazoubira</em></p>
+      <p>Pequeño ciervo de los bosques serranos, tímido y esquivo. Sus cuernos son simples y cortos.</p>
+      <p class="card-bio">📖 Habita bosques serranos y monte cordobés. Es solitaria y crepuscular. Se alimenta de hojas, frutos y brotes tiernos. Cuando se siente amenazada, emite un ladrido agudo como señal de alarma. Es más pequeña que el venado de las pampas.</p>
+      <div class="card-info">
+        <span>⚖️ 10–20 kg</span>
+        <span>📏 60–70 cm altura</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#52b788;">
+      <div class="card-emoji">🦔</div>
+      <div class="card-badge">Mamífero</div>
+      <h3>Mulita</h3>
+      <p><em>Dasypus hybridus</em></p>
+      <p>Armadillo pequeño y muy común en Córdoba. Se activa al anochecer buscando insectos y gusanos.</p>
+      <p class="card-bio">📖 Habita pastizales, montes y zonas rurales de toda la provincia. Come insectos y lombrices. Las hembras dan a luz varias crías idénticas en cada parto. Es nocturna y puede enrollarse parcialmente para protegerse.</p>
+      <div class="card-info">
+        <span>⚖️ 1–3 kg</span>
+        <span>📏 30–40 cm</span>
+      </div>
+    </div>
+
+    <div class="animal-card" style="--card-color:#e9a84c;">
+      <div class="card-emoji">🐹</div>
+      <div class="card-badge">Roedor</div>
+      <h3>Vizcacha</h3>
+      <p><em>Lagostomus maximus</em></p>
+      <p>Gran roedor social que vive en colonias. Sus túneles subterráneos son hogar de muchas otras especies.</p>
+      <p class="card-bio">📖 Habita llanuras y zonas áridas de Córdoba. Muy social: vive en colonias de hasta 30 individuos. Come pastos, raíces y semillas. Es activa al amanecer y al atardecer. Los machos son mucho más grandes que las hembras.</p>
+      <div class="card-info">
+        <span>⚖️ 3–9 kg</span>
+        <span>📏 50–65 cm</span>
+      </div>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- ========= SECCIÓN 4: JUEGOS ========= -->
+<section class="juegos-section" id="juegos">
+  <div class="section-header">
+    <h2 class="section-title">🎮 Zona de Juegos</h2>
+    <p class="section-sub">¡Aprendé jugando con los animales de Córdoba! <button id="btn-musica" class="btn-musica" onclick="toggleMusica()">🎵</button></p>
+  </div>
+
+  <div class="juegos-grid">
+
+    <!-- ROMPECABEZAS -->
+    <div class="juego-card" id="rompecabezas-card">
+      <div class="juego-icon">🧩</div>
+      <h3>Rompecabezas</h3>
+      <p>Armá el rompecabezas del venado cordobés</p>
+      <button class="btn-juego" onclick="openGame('puzzle')">¡Jugar!</button>
+    </div>
+
+    <!-- MEMOTEST -->
+    <div class="juego-card" id="memotest-card">
+      <div class="juego-icon">🃏</div>
+      <h3>Memotest Animal</h3>
+      <p>Encontrá los pares de animales antes de que se acabe el tiempo</p>
+      <button class="btn-juego" onclick="openGame('memo')">¡Jugar!</button>
+    </div>
+
+    <!-- TRIVIA -->
+    <div class="juego-card" id="trivia-card">
+      <div class="juego-icon">❓</div>
+      <h3>Trivia Animal</h3>
+      <p>¿Cuánto sabés de los animales de Córdoba? ¡Poné a prueba tu conocimiento!</p>
+      <button class="btn-juego" onclick="openGame('trivia')">¡Jugar!</button>
+    </div>
+
+  </div>
+
+  <!-- Modal del juego -->
+  <div class="game-modal" id="game-modal">
+    <div class="game-modal-content" id="game-modal-content">
+      <button class="modal-close" onclick="closeGame()">✕</button>
+      <div id="game-area"></div>
+    </div>
+  </div>
+
+  <!-- Modal Sobre Mí -->
+  <div class="game-modal" id="sobremi-modal">
+    <div class="game-modal-content" id="sobremi-modal-content" style="max-width: 600px;">
+      <button class="modal-close" onclick="closeSobreMi()">✕</button>
+      <div class="sobremi-container">
+        <h2 style="font-family: var(--font-title); color: var(--green-dark); margin-bottom: 1rem; text-align: center;">👤 Sobre mí</h2>
+        <div style="font-size: 1rem; line-height: 1.6; color: #4a5568; margin-bottom: 1.5rem; text-align: justify; font-family: var(--font-body);">
+          <p style="margin-bottom: 0.8rem;">Soy estudiante de Licenciatura en Publicidad y me interesa todo lo relacionado con la creatividad, la comunicación y las ideas que conectan con las personas. Me gusta trabajar desde el diseño, la estética y la estrategia, buscando que cada proyecto tenga identidad propia y un mensaje claro.</p>
+          <p style="margin-bottom: 0.8rem;">Tengo interés en la construcción de marcas y en el desarrollo de páginas web, desde el diseño visual hasta la experiencia del usuario, integrando lo creativo con lo funcional.</p>
+          <p style="margin-bottom: 0.8rem;">También me interesa el diseño editorial en formatos impresos y digitales, y cómo lo visual puede contar historias de forma simple y atractiva. Disfruto de proyectos donde pueda experimentar, aprender y desarrollar nuevas ideas.</p>
+          <p style="margin-bottom: 0.8rem;">Mi objetivo es crecer en publicidad combinando creatividad y estrategia, aplicándolo en proyectos reales con impacto.</p>
+        </div>
+        <hr style="border: 0; border-top: 2px dashed var(--green-light); margin: 1.5rem 0;">
+        <h3 style="font-family: var(--font-title); color: var(--green-dark); margin-bottom: 1rem; text-align: center;">📩 Contactame</h3>
+        <form id="contact-form" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito!'); this.reset(); closeSobreMi();" style="display: flex; flex-direction: column; gap: 0.8rem;">
+          <input type="text" placeholder="Tu Nombre" required style="padding: 0.8rem 1.2rem; border: 2px solid #e2e8f0; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--green-mid)'" onblur="this.style.borderColor='#e2e8f0'">
+          <input type="email" placeholder="Tu Correo Electrónico" required style="padding: 0.8rem 1.2rem; border: 2px solid #e2e8f0; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--green-mid)'" onblur="this.style.borderColor='#e2e8f0'">
+          <textarea placeholder="Tu Mensaje" rows="4" required style="padding: 0.8rem 1.2rem; border: 2px solid #e2e8f0; border-radius: 20px; font-family: var(--font-body); font-size: 0.95rem; resize: none; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--green-mid)'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+          <button type="submit" style="background: linear-gradient(135deg, var(--green-mid), var(--green-dark)); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-family: var(--font-title); font-size: 1.1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(76,175,80,0.2); align-self: center;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SECCIÓN 5: CURIOSIDADES ========= -->
+<section class="curiosidades-section" id="curiosidades">
+  <div class="section-header">
+    <h2 class="section-title">💡 Curiosidades</h2>
+    <p class="section-sub">Datos sorprendentes del reino animal cordobés</p>
+  </div>
+
+  <div class="video-container">
+  <video controls>
+    <source src="video/DESCUBRIENDO LA BIODIVERSIDAD DE CÓRDOBA_ Fauna.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+  </video>
+</div>
+</section>
+
+<!-- ========= SECCIÓN 6: SOBRE EL PROYECTO ========= -->
+<section class="proyecto-section" id="proyecto">
+  <div class="proyecto-content">
+    <div class="proyecto-text">
+      <div class="proyecto-badge">🌿 Sobre el Proyecto</div>
+      <h2>Mini Exploradores</h2>
+      <p>Esta plataforma educativa nació con un objetivo claro: <strong>conectar a los niños y niñas de Córdoba con la naturaleza que los rodea</strong>.</p>
+      <p>A través del juego y la exploración interactiva, aprenderán sobre la fauna autóctona de nuestra provincia, fomentando el <strong>respeto y cuidado del medio ambiente</strong>.</p>
+      <p>Diseñado para chicos de <strong>6 a 12 años</strong>, Mini Exploradores combina educación ambiental con tecnología moderna para crear una experiencia única y memorable.</p>
+      <div class="proyecto-stats">
+        <div class="stat">
+          <span class="stat-num">6+</span>
+          <span class="stat-label">Animales</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Juegos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Curiosidades</span>
+        </div>
+      </div>
+      <button class="btn-sobremi" onclick="openSobreMi()">👤 Sobre mí</button>
+    </div>
+    <div class="proyecto-visual">
+      <div class="proyecto-animals">
+        <div class="proy-animal">🦁</div>
+        <div class="proy-animal">🦅</div>
+        <div class="proy-animal">🦌</div>
+        <div class="proy-animal">🦊</div>
+        <div class="proy-animal">🦎</div>
+        <div class="proy-animal">🦔</div>
+      </div>
+      <div class="proyecto-msg">
+        <p>🌱 <strong>¡Cuidar la naturaleza<br>es nuestra responsabilidad!</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SECCIÓN CTA ========= -->
+<section class="cta-section" id="suscribite">
+  <div class="cta-deco-left">🌿</div>
+  <div class="cta-deco-right">🌿</div>
+  <div class="cta-container">
+    <div class="cta-badge">🐾 ¡Tu aventura sigue!</div>
+    <h2 class="cta-title">¿Te gustó <span class="cta-hl">Mini Exploradores</span>?</h2>
+    <p class="cta-desc">Guardá el sitio, compartilo con tus amigos y seguí descubriendo la increíble fauna de Córdoba.</p>
+    <div class="cta-btn-group">
+      <button class="btn-cta-primary" onclick="window.print()">⬇️ Guardar página</button>
+      <button id="btn-cta-secondary" class="btn-cta-secondary">
+📤 Compartir
+</button>
+    </div>
+    <div class="cta-animales">
+      <span class="cta-emoji">🦁</span>
+      <span class="cta-emoji">🦅</span>
+      <span class="cta-emoji">🦌</span>
+      <span class="cta-emoji">🦊</span>
+      <span class="cta-emoji">🦎</span>
+      <span class="cta-emoji">🦔</span>
+      <span class="cta-emoji">🦉</span>
+      <span class="cta-emoji">🐍</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <span class="paw">🐾</span>
+      <span>Mini Exploradores</span>
+    </div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#animales">Animales</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#curiosidades">Curiosidades</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-btn ig">📷</a>
+      <a href="#" class="social-btn fb">👥</a>
+      <a href="#" class="social-btn yt">▶️</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 Mini Exploradores · Fauna de Córdoba, Argentina 🌿</p>
+  <div class="credits-bar">
+    <p>📚 Información de los animales basada en <a href="https://www.biodiversidadfaunacordoba.com/" target="_blank" rel="noopener noreferrer">Biodiversidad Fauna Córdoba</a> · 🌱 Contenido educativo sin fines de lucro</p>
+  </div>
+</footer>
+
+<script src="script (1).js"></script>
+<script>
+let zoom = 1;
+
+function zoomIn() {
+    zoom += 0.1;
+    document.getElementById("mapaContenido").style.transform =
+        `scale(${zoom})`;
+}
+
+function zoomOut() {
+    if (zoom > 0.5) {
+        zoom -= 0.1;
+        document.getElementById("mapaContenido").style.transform =
+            `scale(${zoom})`;
+    }
+}
+
+function fullscreenMapa() {
+    const mapa = document.getElementById("mapa");
+
+    if (mapa.requestFullscreen) {
+        mapa.requestFullscreen();
+    }
+}
+function toggleAyuda() {
+    document.getElementById("popupAyuda").classList.toggle("mostrar");
+}
+</script>
+</body>
+</html>
